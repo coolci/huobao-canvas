@@ -184,10 +184,17 @@ export const useImageGeneration = () => {
       // 适配请求参数
       const adaptedParams = adaptRequest('image', requestData)
 
+      let endpoint = modelStore.getImageEndpoint()
+      if (adaptedParams._endpoint) {
+        const baseUrl = new URL(modelStore.getImageEndpoint()).origin
+        endpoint = `${baseUrl}${adaptedParams._endpoint}`
+        delete adaptedParams._endpoint
+      }
+
       // Call API | 调用 API
       const response = await generateImage(adaptedParams, {
         requestType: 'json',
-        endpoint: modelStore.getImageEndpoint()
+        endpoint: endpoint
       })
 
       // 适配响应数据
