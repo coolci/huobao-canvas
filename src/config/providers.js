@@ -28,6 +28,24 @@ export const PROVIDERS = {
         return adapted
       },
       image: (params) => {
+        if (params.model === 'gpt-5.4') {
+          return {
+            _endpoint: '/v1/responses',
+            model: 'gpt-5.4',
+            input: params.prompt,
+            tools: [{ type: 'image_generation' }],
+            size: params.size
+          }
+        }
+        if (params.model === 'gpt-image-2') {
+          return {
+            _endpoint: '/v1/images/generations',
+            model: 'gpt-image-2',
+            prompt: params.prompt,
+            size: params.size
+          }
+        }
+
         const adapted = {
           model: params.model,
           prompt: params.prompt
@@ -192,6 +210,24 @@ export const PROVIDERS = {
         return adapted
       },
       image: (params) => {
+        if (params.model === 'gpt-5.4') {
+          return {
+            _endpoint: '/v1/responses',
+            model: 'gpt-5.4',
+            input: params.prompt,
+            tools: [{ type: 'image_generation' }],
+            size: params.size
+          }
+        }
+        if (params.model === 'gpt-image-2') {
+          return {
+            _endpoint: '/v1/images/generations',
+            model: 'gpt-image-2',
+            prompt: params.prompt,
+            size: params.size
+          }
+        }
+
         const adapted = {
           model: params.model,
           prompt: params.prompt

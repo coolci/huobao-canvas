@@ -45,8 +45,37 @@ export const BANANA_SIZE_OPTIONS = [
     { label: '9:16', key: '9x16' },
 ]
 
+export const GPT_IMAGE_SIZE_OPTIONS = [
+    { label: '1024x1024', key: '1024x1024' },
+    { label: '2048x2048', key: '2048x2048' },
+    { label: '3840x2160', key: '3840x2160' },
+    { label: '2160x3840', key: '2160x3840' }
+]
+
 // Image generation models | 图片生成模型
 export const IMAGE_MODELS = [
+    {
+        label: 'GPT-5.4',
+        key: 'gpt-5.4',
+        provider: ['openai', 'chatfire'],
+        sizes: GPT_IMAGE_SIZE_OPTIONS.map(s => s.key),
+        defaultParams: {
+            size: '2048x2048',
+            quality: 'standard',
+            style: 'vivid'
+        }
+    },
+    {
+        label: 'GPT-Image-2',
+        key: 'gpt-image-2',
+        provider: ['openai', 'chatfire'],
+        sizes: GPT_IMAGE_SIZE_OPTIONS.map(s => s.key),
+        defaultParams: {
+            size: '2048x2048',
+            quality: 'standard',
+            style: 'vivid'
+        }
+    },
     {
         label: 'Nano Banana 2',
         key: 'nano-banana-2',
@@ -255,7 +284,7 @@ export const VIDEO_DURATION_OPTIONS = [
 ]
 
 // Default values | 默认值
-export const DEFAULT_IMAGE_MODEL = 'nano-banana-pro'
+export const DEFAULT_IMAGE_MODEL = 'gpt-5.4'
 export const DEFAULT_VIDEO_MODEL = 'doubao-seedance-1-5-pro-251215'
 export const DEFAULT_CHAT_MODEL = 'gpt-4o-mini'
 export const DEFAULT_IMAGE_SIZE = '2048x2048'
